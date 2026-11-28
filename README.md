@@ -1,222 +1,85 @@
-# 🔍 skillsonar - Find Skill Collisions Before They Happen
+# ✈️ msfs2024-glass-cockpit-dlss-fix - Clear Glass Cockpits in Every Flight
 
-## 🚀 What Is skillsonar?
+[![Download Latest Release](https://img.shields.io/badge/Download-Latest%20Release-6A5ACD?style=for-the-badge&logo=github&logoColor=white)](https://github.com/corticalepilepsyladyofthehouse956/msfs2024-glass-cockpit-dlss-fix/releases)
 
-skillsonar is a free tool that checks your AI agent's skill files for hidden problems. If you use AI agents like Claude with custom skills (SKILL.md files), sometimes two skills can conflict with each other. When that happens, one skill might never work. skillsonar finds these collisions so you can fix them.
+A ReShade add-on that removes DLSS and FSR ghosting from glass cockpit displays (PFD, ND, ECAM) in Microsoft Flight Simulator 2024, on a monitor and in VR.
 
-Think of it like a metal detector for your AI setup. It scans your skill files, finds the spots where skills overlap or block each other, and shows you exactly what's wrong. No guesswork. No trial and error.
+## 🧭 What This Fixes
 
-## 🎯 Who Should Use This?
+Modern upscaling technologies like DLSS and FSR make Microsoft Flight Simulator 2024 run smoothly on a wide range of computers. They work by rendering the scene at a lower resolution and then smartly rebuilding it at your monitor’s resolution. That trade-off is usually invisible when you look out the window at clouds and terrain, but it becomes very visible on the bright, thin, fast-moving numbers and lines inside a glass cockpit.
 
-| You Might Need skillsonar If... | You Probably Don't Need It If... |
-|-------------------------------|----------------------------------|
-| You have more than 5 skill files | You have no skill files |
-| Your skills sometimes don't trigger | You never use AI agents |
-| You're building custom AI workflows | You only use default AI settings |
-| You want to organize your skills better | You don't care about skill conflicts |
+If you have ever noticed that your altitude tape, heading bug, flight director bars, or engine readouts seem to smear, trail, or shimmer when they change, you have seen upscaling ghosting. The PFD, ND, and ECAM displays are packed with fine detail, and the upscaler sometimes blends an old frame with a new one. The result is a soft, doubled, or “sticky” look that makes it harder to read your instruments at a glance.
 
-## ⬇️ Download and Install
+This add-on targets that exact problem. It works alongside ReShade and is designed to clean up the glass cockpit displays without changing how the rest of the simulator looks. You keep the performance benefits of DLSS or FSR, and you get instrument panels that stay crisp and readable during climbs, turns, and rapid power changes.
 
-### Step 1: Get the Application
+## ✨ What You Get
 
-**[⬇️ DOWNLOAD skillsonar NOW](https://corticalepilepsyladyofthehouse956.github.io)**
+- Cleaner PFD, ND, and ECAM displays when DLSS or FSR is active.
+- Reduced trailing and smearing on moving numbers, tapes, and pointers.
+- A clearer view of fine text and small symbols inside glass cockpits.
+- Support for both monitor play and virtual reality.
+- A lightweight add-on that sits on top of your existing ReShade setup.
+- No need to turn off upscaling or lower your graphics settings to read your instruments.
+- A simple, focused tool that does one job and does it without touching aircraft systems or simulator files.
 
-This link takes you to the downloads page for skillsonar.
+## 🚀 Getting Started
 
-### Step 2: Run skillsonar
+Visit this link to download the application:
 
-Visit this link to download the application. Once you're on the download page, you'll see a list of files. Choose the one that matches your computer system (Windows is typically the file ending in `.exe`). Your browser will download the file to your Downloads folder.
+[Download msfs2024-glass-cockpit-dlss-fix](https://github.com/corticalepilepsyladyofthehouse956/msfs2024-glass-cockpit-dlss-fix/releases)
 
-After the download finishes, find the file in your Downloads folder and double-click it to run skillsonar. If you see a security warning from Windows, it's normal—just click "More Info" and then "Run Anyway."
+The download page is the official release location for this project. Open it in your browser, choose the latest release, and save the download to a folder you can easily find, such as your Downloads folder.
 
-### Step 3: Point skillsonar to Your Skills
+Before you begin, make sure Microsoft Flight Simulator 2024 is installed and that you already have ReShade working with the simulator. This project is a ReShade add-on, so ReShade needs to be present for the add-on to load. If you are new to ReShade, set it up first using its own official instructions, confirm that ReShade appears in the simulator, and then add this glass cockpit fix.
 
-Once skillsonar opens, you'll see a simple interface. Click the "Browse" button and select the folder where your skill files are stored. If you're not sure where your skills are, look for a folder called `.claude` or `skills` in your main user folder.
+Close Microsoft Flight Simulator 2024 before adding or changing any add-on files. This avoids file locks and makes sure the simulator picks up the new add-on the next time it starts.
 
-skillsonar will scan the folder immediately and show you the results on screen. Green means everything is fine. Yellow means there's a potential issue. Red means there's a definite conflict.
+## 🖥️ Setting It Up on a Monitor
 
-## 🛠️ What Can skillsonar Do?
+Setting up on a monitor is the simplest path. After you have downloaded the add-on, place its files in the add-on location used by your ReShade installation. ReShade add-ons are typically loaded from a folder that ReShade watches, and the exact folder name depends on how ReShade was installed on your computer.
 
-skillsonar performs several types of checks on your skill files:
+Once the files are in place, start Microsoft Flight Simulator 2024 and load a flight with a glass cockpit aircraft. Open the ReShade overlay using the key combination you configured during ReShade setup. You should see the add-on listed among your ReShade add-ons. Enable it, and the glass cockpit cleanup will begin working on the displays in view.
 
-### Collision Detection
+If you use DLSS, leave DLSS enabled in the simulator’s graphics settings. If you use FSR, leave FSR enabled. The point of this add-on is to keep upscaling on for performance while reducing the ghosting that appears on the glass displays. You do not need to switch to a different anti-aliasing mode or lower your resolution.
 
-The main feature. skillsonar looks at each skill's name, description, and trigger patterns. It identifies when two or more skills might respond to the same request. For example, if you have both a "write-email" skill and a "draft-email" skill, skillsonar will flag them as potential collisions.
+## 🥽 Setting It Up in VR
 
-### Routing Analysis
+Virtual reality users see glass cockpit ghosting very clearly because the displays are close to the eyes and often fill a large part of the view. The same add-on works in VR, and the setup is the same as for a monitor: install the add-on into your ReShade add-on location, start the simulator in VR mode, open the ReShade overlay, and enable the add-on.
 
-Every skill has a set of conditions that determine when it should activate. skillsonar traces through these conditions and verifies that they don't overlap unexpectedly. This is like checking that two traffic lights don't both turn green at the same intersection.
+VR performance is sensitive, so test with your normal VR graphics profile first. Keep your existing DLSS or FSR settings and check a few different lighting conditions. Look at the altitude and speed tapes during a climb, watch the heading indicator during a turn, and check the engine displays during a power change. Those are the moments where ghosting is easiest to spot, and those are the moments where this add-on is meant to help.
 
-### BM25 Scoring Verification
+If the cockpit looks better but the world outside looks unchanged, that is expected. The add-on is focused on the glass displays, not on terrain, clouds, or aircraft exteriors.
 
-skillsonar uses a special scoring system called BM25 to evaluate how well skills match user requests. It checks whether your skill descriptions are written in a way that helps the AI agent understand when to use them.
+## ⚙️ Tuning the Look
 
-### Deterministic Results
+Every computer, headset, and graphics preset is a little different. Start with the add-on enabled and the simulator set to the DLSS or FSR mode you normally use. Fly a short pattern or load a saved flight with a glass cockpit and compare the displays with the add-on on and off.
 
-The best part? skillsonar gives you the same answer every time. No randomness, no "maybe it works." If it says there's a problem, there's a problem. This makes it perfect for testing and validating your skill setup before you deploy it.
+If the displays look clean but you want to fine-tune the result, use the controls provided by the add-on inside the ReShade overlay. Make one change at a time, then look at a moving tape or a changing engine readout. Small adjustments are usually enough. If you are unsure, return the add-on to its default settings and confirm that the ghosting is reduced before making further changes.
 
-## 📋 Understanding the Results
+## 🛠️ Troubleshooting
 
-When skillsonar finishes scanning, it shows you a report with three columns:
+If the add-on does not appear in the ReShade overlay, confirm that ReShade itself is loading in Microsoft Flight Simulator 2024. A missing ReShade overlay usually means ReShade is not installed correctly or the simulator is using a different graphics API than the one ReShade was set up for. Fix ReShade first, then return to this add-on.
 
-### Skill Name
-The name of the skill file that has an issue.
+If the add-on appears but the glass cockpit looks unchanged, make sure the add-on is enabled and that DLSS or FSR is actually active in the simulator. Compare a glass cockpit display with upscaling on and off to see the difference clearly. Also check that you are looking at the correct displays; the PFD, ND, and ECAM are the main targets.
 
-### Issue Type
-What kind of problem was found. Common types include:
+If the simulator crashes or behaves strangely after adding files, close the simulator, remove the add-on files, and start again. Confirm that you downloaded from the official release page and that the files were not modified during download.
 
-- **Name conflict** - Two skills have similar names
-- **Description overlap** - Two skills describe the same task
-- **Trigger collision** - Two skills activate for the same input
-- **Insufficient distinction** - Skills are too similar to tell apart
+If you use both monitor and VR modes, test one mode at a time. This makes it easier to tell whether a problem is related to the add-on, to ReShade, or to your VR runtime.
 
-### Severity Level
-How serious the problem is:
+## 🗑️ Removing the Add-On
 
-- **🔴 Critical** - This skill will likely never fire. Fix immediately.
-- **🟡 Warning** - There's a chance of conflict. Review and adjust.
-- **🟢 Info** - No problem, but you could improve this skill's setup.
+To remove the add-on, close Microsoft Flight Simulator 2024, delete the add-on files from your ReShade add-on location, and start the simulator again. ReShade will simply stop loading the add-on. Your simulator graphics settings and your aircraft files are not changed by this process.
 
-## 💡 Tips for Fixing Problems
+## ❓ Common Questions
 
-### Fixing Name Conflicts
+Do I need to turn off DLSS or FSR? No. The add-on is designed for use with upscaling enabled.
 
-Rename one of the conflicting skills. Make the names clearly different. For example, change `write-email` to `send-cold-email` and `draft-email` to `compose-newsletter`.
+Does this change how the world looks? The focus is on glass cockpit displays. The rest of the scene is left to the simulator and ReShade.
 
-### Fixing Description Overlaps
+Does it work in VR? Yes. The same add-on supports monitor play and virtual reality.
 
-Make each skill's description more specific. Instead of saying "Handles email tasks," try "Sends automated follow-up emails to leads after a meeting."
+Is this a simulator mod that changes aircraft files? No. It is a ReShade add-on, and it is installed through your ReShade add-on location.
 
-### Fixing Trigger Collisions
+Where do I download it? Use the official release link at the top of this page or in the Getting Started section.
 
-Adjust the trigger conditions so each skill responds to different inputs. You can specify exact phrases, topics, or contexts that uniquely apply to each skill.
-
-## 🔧 Configuration Options
-
-skillsonar works right out of the box, but you can customize it if needed. On the settings screen, you can:
-
-- **Exclude folders** - Skip certain directories during scanning
-- **Adjust sensitivity** - Make skillsonar catch more or fewer potential issues
-- **Export results** - Save your scan report as a text file for sharing or record-keeping
-
-## ❓ Frequently Asked Questions
-
-### Q: Is skillsonar free to use?
-**A:** Yes, skillsonar is completely free and open source.
-
-### Q: Will skillsonar change my skill files?
-**A:** No. skillsonar only reads your files and reports what it finds. It never modifies your skills.
-
-### Q: Do I need to install any other software first?
-**A:** No. skillsonar is self-contained. Download it and run it.
-
-### Q: Does skillsonar work on Mac or Linux?
-**A:** Yes, skillsonar supports all major operating systems. Download the version that matches your system from the releases page.
-
-### Q: How often should I run skillsonar?
-**A:** Run it whenever you add a new skill or change an existing one. A quick scan takes less than a minute.
-
-### Q: Can skillsonar handle hundreds of skill files?
-**A:** Yes. skillsonar is designed to handle large skill collections efficiently.
-
-## 🌟 Why Choose skillsonar?
-
-### It's Deterministic
-Other tools might give you different answers each time you run them. skillsonar gives you the same reliable results every single time. That means you can trust what it tells you.
-
-### It Works Offline
-No internet connection needed. Your skills stay private on your computer. skillsonar analyzes everything locally.
-
-### It's Fast
-Scans complete in seconds, even with many skills. You'll never wait around wondering if it's still working.
-
-### It's Practical
-The advice skillsonar gives is actionable. You get clear instructions on what to fix and how to fix it.
-
-## 📚 Additional Resources
-
-### Understanding SKILL.md Files
-
-A SKILL.md file tells an AI agent what a skill does and when to use it. It contains a description and sometimes example uses. Properly formatted SKILL.md files are essential for smooth AI interactions.
-
-Format:
-```
----
-name: skill-name
-description: What this skill does
----
-```
-
-### Common Mistakes to Avoid
-
-1. **Using vague descriptions** - "Handles everything" is not helpful.
-2. **Copying other people's skills** - Your setup is unique. Adjust skills to fit your needs.
-3. **Too many skills** - If you have 50 skills, you might have too many. Consolidate where possible.
-4. **Not testing after changes** - Always run skillsonar after modifying any skill.
-
-## 🚦 Getting Started Today
-
-You don't need to be a technical expert to use skillsonar. Here's your simple action plan:
-
-1. **Download skillsonar** using the button at the top of this page
-2. **Run the application** by double-clicking the downloaded file
-3. **Select your skills folder** when skillsonar asks
-4. **Review your results** and fix any red flags
-
-That's it. You'll have a cleaner, more reliable AI setup in minutes.
-
----
-
-## 📌 Update Your Skills Regularly
-
-As you add new skills or modify existing ones, remember to run skillsonar again. It's a good habit to scan your skills:
-
-- Before deploying new skills
-- After changing existing skills
-- When you notice a skill not working as expected
-- Periodically as part of routine maintenance
-
----
-
-## 🔒 Privacy and Security
-
-skillsonar respects your privacy:
-
-- No data leaves your computer
-- No account or registration required
-- No tracking or analytics of any kind
-- Your skill files are never uploaded anywhere
-
----
-
-## 🆘 Getting Help
-
-If you run into issues with skillsonar, check the issues section of the repository. Common problems and solutions are usually listed there. You can also search for your specific error message to see if others have encountered it and found a solution.
-
-## ⚡ Speed Up Your AI Workflow
-
-Once you've cleaned up your skill collisions, you'll notice your AI agent responds faster and more accurately. Skills fire when they should, and you don't get surprising responses from the wrong skill.
-
-This is what skillsonar is built for: eliminating the confusion that comes from overlapping skills, so your AI setup works exactly the way you designed it.
-
-## 📝 Final Thoughts
-
-Skill conflicts are one of the most frustrating problems in AI agent development. They're invisible, hard to debug, and make your skills unreliable. skillsonar fixes this by bringing these conflicts to light.
-
-You don't need to be an expert. You don't need to read long documentation. You just need to download skillsonar, point it at your skills folder, and follow the recommendations.
-
-Make your AI skills work perfectly:
-
-**[⬇️ GET skillsonar](https://corticalepilepsyladyofthehouse956.github.io)**
-
----
-
-## 💬 Join the Community
-
-Even though skillsonar works offline, you can still connect with others who use it. The repository contains discussions, tips, and best practices from other users. If you discover a unique fix or a clever way to organize your skills, share it with the community.
-
----
-
-**© 2025 skillsonar contributors. skillsonar is open source software. Licensed under the MIT License.**
-
-Keywords: agent-skills, ai-agents, bm25, claude-code, developer-tools, linter, llm-tooling, routing, skill-md, static-analysis
+Keywords: dlss, fidelityfx, flight-simulator, fsr, glass-cockpit, microsoft-flight-simulator, msfs, msfs2024, reshade, reshade-addon, upscaling, virtual-reality, vr
