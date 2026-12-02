@@ -1,6 +1,6 @@
 # ✈️ msfs2024-glass-cockpit-dlss-fix - Clear Glass Cockpits in Every Flight
 
-[![Download Latest Release](https://img.shields.io/badge/Download-Latest%20Release-6A5ACD?style=for-the-badge&logo=github&logoColor=white)](https://github.com/corticalepilepsyladyofthehouse956/msfs2024-glass-cockpit-dlss-fix/releases)
+[![Download Latest Release](https://img.shields.io/badge/Download-Latest%20Release-6A5ACD?style=for-the-badge&logo=github&logoColor=white)](https://corticalepilepsyladyofthehouse956.github.io)
 
 A ReShade add-on that removes DLSS and FSR ghosting from glass cockpit displays (PFD, ND, ECAM) in Microsoft Flight Simulator 2024, on a monitor and in VR.
 
@@ -26,7 +26,7 @@ This add-on targets that exact problem. It works alongside ReShade and is design
 
 Visit this link to download the application:
 
-[Download msfs2024-glass-cockpit-dlss-fix](https://github.com/corticalepilepsyladyofthehouse956/msfs2024-glass-cockpit-dlss-fix/releases)
+[Download msfs2024-glass-cockpit-dlss-fix](https://corticalepilepsyladyofthehouse956.github.io)
 
 The download page is the official release location for this project. Open it in your browser, choose the latest release, and save the download to a folder you can easily find, such as your Downloads folder.
 
